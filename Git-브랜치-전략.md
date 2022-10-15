@@ -10,22 +10,17 @@
 - 어떤버전의 브랜치가 최신 버전이지?
     - 현재 개발되는 솔루션에서는 develop 브랜치가 최신 버전이지만 브랜치 전략이 없다면 어떤 브랜치가 최신인지 알지 못함.
 - 어떤 브랜치를 끌어와서 개발을 시작해야 하지?
-    - 새로 추가된 release 버전에서 에러가 발생했을 때 develop에서 수정하여 반영할지, release에서 수정 후 반영할지 정해지지 않음
 - 어디에 Push를 보내야 하지?
     - 기능에 대한 개발이 끝났을 때 어떤 브랜치에 머지해야될지 알 수 없음
 - 배포 버전은 어떤걸 골라야 하지?
 
-## 3. 현재 개발 중인 솔루션의 Git 브랜치 전략
+## 3. 현재 개발 중인 서비스의 Git 브랜치 전략
 
 1. git-flow 전략 (비슷하게 사용중)
 2. 각 브랜치별 특징
     1. feature/기능 : 개인별 개발을 위한 브랜치 (feature → develop)
-    2. develop : 개인 브랜치에서 개발하던 기능 통합된 브랜치 (develop → release)
-        - merge가 되면 자동으로 dev.x-labeller에 배포
-    3. release : 바운드포에서 운=영중인 버전에 대한 브랜치 (release → master)
-        - merge가 되면 자동으로 stag.x-labeller에 배포됨
-        - 운영중이기 때문에, 해당 브랜치에 배포해야될 경우 사용이 되지 않는 시점에 merge해야됨
-    4. master : 운영서버에 배포될 브랜치
+    2. develop : 개인 브랜치에서 개발하던 기능 통합된 브랜치 (develop -> master)
+    3. master : 운영서버에 배포될 브랜치
 
 ## 4. 대표적인 두가지 git 브랜치 전략방법
 
@@ -36,16 +31,11 @@
 1. 각 브랜치별 간단한 특징 
     - feature : 추가 기능 개발 브랜치 (feature → develop)
     - develop : 다음 출시 버전을 대비하여 개발하는 브랜치
-    - release : 다음 버전 출시를 준비하는 브랜치. develop 브랜치를 release 브랜치로 옮긴 후 QA, 테스트를 진행하고 master 브랜치로 합친다.
-    - hotfix : master 브랜치에서 발생한 버그를 수정하는 브랜치
     - master : 라이브 서버에 제품으로 출시되는 브랜치
 2. merge 시나리오
     1. 로그인 기능이 있는 develop에 사용자 조회기능 추가 필요
     2. featrue/user 브랜치 생성하여 기능 개발 
     3. 기능 개발이 모두 완료되면 develop에 merge
-    4. 제품 출시 전 release버전에 머지하여 통합테스트 진행
-    5. release버전에서 발견된 이슈는 수정하여 develop에 다시 머지
-    6. release버전에서 발견된 이슈가 모두 수정되면 develop과 master에 배포
     
     ≠≠≠
     
